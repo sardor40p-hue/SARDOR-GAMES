@@ -1,0 +1,1904 @@
+<!DOCTYPE html>
+<html lang="uz" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SARDOR GAMES — O'yinlar, Ilovalar, Rasmlar va Videolar Portali</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & Orbitron for gaming aesthetic -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Orbitron:wght@600;700;900&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Three.js for 3D Airplane Dogfight Game -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        gaming: ['Orbitron', 'sans-serif'],
+                    },
+                    colors: {
+                        cyber: {
+                            bg: '#070913',
+                            card: '#0f1426',
+                            cardHover: '#161d36',
+                            cyan: '#00f2fe',
+                            purple: '#9d4edd',
+                            pink: '#ff007f',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #070913;
+            color: #f8fafc;
+            overflow-x: hidden;
+        }
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #070913;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #1e293b;
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #00f2fe;
+        }
+        /* Neon Glow Effects */
+        .neon-text-cyan {
+            text-shadow: 0 0 10px rgba(0, 242, 254, 0.6), 0 0 20px rgba(0, 242, 254, 0.3);
+        }
+        .neon-border {
+            box-shadow: 0 0 15px rgba(0, 242, 254, 0.15);
+        }
+        .neon-border:hover {
+            box-shadow: 0 0 25px rgba(0, 242, 254, 0.35), 0 0 10px rgba(157, 78, 221, 0.3);
+        }
+        .glass-nav {
+            background: rgba(7, 9, 19, 0.85);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+        @keyframes pulseGlow {
+            0%, 100% { opacity: 0.6; transform: scale(1); }
+            50% { opacity: 1; transform: scale(1.05); }
+        }
+        .animate-glow {
+            animation: pulseGlow 4s infinite ease-in-out;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col selection:bg-cyan-500 selection:text-slate-950">
+
+    <!-- ==================== HEADER / NAVIGATION BAR ==================== -->
+    <header class="sticky top-0 z-40 glass-nav border-b border-slate-800/80">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-wrap items-center justify-between py-3 gap-4">
+                
+                <!-- Brand Logo -->
+                <a href="#" onclick="filterCategory('all')" class="flex items-center gap-3 group">
+                    <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-cyan-400 via-blue-600 to-purple-600 p-0.5 shadow-lg shadow-cyan-500/20 group-hover:scale-105 transition-transform">
+                        <div class="w-full h-full bg-slate-950 rounded-[10px] flex items-center justify-center">
+                            <i class="fa-solid fa-gamepad text-xl text-cyan-400 group-hover:rotate-12 transition-transform"></i>
+                        </div>
+                    </div>
+                    <div>
+                        <span class="font-gaming font-black text-xl sm:text-2xl tracking-wider bg-gradient-to-r from-cyan-400 via-blue-400 to-purple-500 bg-clip-text text-transparent">
+                            SARDOR GAMES
+                        </span>
+                        <span class="block text-[10px] uppercase tracking-widest text-slate-400 -mt-1">O'yinlar & Media Portali</span>
+                    </div>
+                </a>
+
+                <!-- Search Bar -->
+                <div class="order-3 md:order-2 w-full md:w-80 lg:w-96 relative">
+                    <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-sm"></i>
+                    <input 
+                        type="text" 
+                        id="searchInput" 
+                        oninput="handleSearch(this.value)"
+                        placeholder="O'yin, ilova, rasm yoki video qidirish..." 
+                        class="w-full bg-slate-900/90 border border-slate-700/80 focus:border-cyan-400 rounded-xl py-2.5 pl-10 pr-4 text-sm text-white placeholder-slate-400 outline-none transition-all focus:ring-2 focus:ring-cyan-400/20"
+                    >
+                </div>
+
+                <!-- Add Content Button -->
+                <div class="order-2 md:order-3 flex items-center gap-2">
+                    <button 
+                        onclick="openAddModal()" 
+                        class="flex items-center gap-2 bg-gradient-to-r from-cyan-500 to-purple-600 hover:from-cyan-400 hover:to-purple-500 text-white font-semibold text-sm px-4 py-2.5 rounded-xl shadow-lg shadow-purple-600/25 transition-all active:scale-95 cursor-pointer"
+                    >
+                        <i class="fa-solid fa-plus"></i>
+                        <span class="hidden sm:inline">Yangi qo'shish</span>
+                        <span class="sm:hidden">Qo'shish</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Category Navigation Tabs -->
+            <nav class="flex items-center gap-2 overflow-x-auto pb-3 pt-1 no-scrollbar" id="categoryTabs">
+                <button onclick="filterCategory('all')" data-cat="all" class="cat-btn active flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-semibold whitespace-nowrap transition-all bg-cyan-500/20 text-cyan-300 border border-cyan-400/50">
+                    <i class="fa-solid fa-border-all"></i> Barchasi
+                </button>
+                <button onclick="filterCategory('games')" data-cat="games" class="cat-btn flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-semibold whitespace-nowrap transition-all bg-slate-900/70 text-slate-400 border border-slate-800 hover:text-white hover:border-slate-700">
+                    <i class="fa-solid fa-joystick text-cyan-400"></i> O'yinlar
+                </button>
+                <button onclick="filterCategory('apps')" data-cat="apps" class="cat-btn flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-semibold whitespace-nowrap transition-all bg-slate-900/70 text-slate-400 border border-slate-800 hover:text-white hover:border-slate-700">
+                    <i class="fa-solid fa-mobile-screen-button text-purple-400"></i> Ilovalar
+                </button>
+                <button onclick="filterCategory('images')" data-cat="images" class="cat-btn flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-semibold whitespace-nowrap transition-all bg-slate-900/70 text-slate-400 border border-slate-800 hover:text-white hover:border-slate-700">
+                    <i class="fa-solid fa-image text-pink-400"></i> Rasmlar
+                </button>
+                <button onclick="filterCategory('videos')" data-cat="videos" class="cat-btn flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-semibold whitespace-nowrap transition-all bg-slate-900/70 text-slate-400 border border-slate-800 hover:text-white hover:border-slate-700">
+                    <i class="fa-solid fa-circle-play text-amber-400"></i> Videolar
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- ==================== MAIN CONTENT ==================== -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-10">
+
+        <!-- Hero Featured Banner -->
+        <section id="heroSection" class="relative overflow-hidden rounded-3xl border border-slate-800 bg-gradient-to-br from-slate-900 via-[#0d132b] to-purple-950/50 p-6 sm:p-10 lg:p-12 shadow-2xl">
+            <!-- Decorative Glow Orbs -->
+            <div class="absolute -top-24 -right-24 w-72 h-72 bg-cyan-500/20 rounded-full blur-3xl animate-glow pointer-events-none"></div>
+            <div class="absolute -bottom-24 -left-24 w-72 h-72 bg-purple-600/20 rounded-full blur-3xl animate-glow pointer-events-none"></div>
+
+            <div class="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                <div class="lg:col-span-7 space-y-5">
+                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-cyan-500/10 border border-cyan-400/30 text-cyan-300 text-xs font-semibold uppercase tracking-wider">
+                        <span class="w-2 h-2 rounded-full bg-cyan-400 animate-ping"></span>
+                        SARDOR GAMES — Rasmiy Portal
+                    </div>
+                    <h1 class="font-gaming text-3xl sm:text-4xl lg:text-5xl font-black leading-tight text-white">
+                        Eng Zo'r <span class="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-purple-500 neon-text-cyan">O'yinlar, Ilovalar</span> va Media Olami!
+                    </h1>
+                    <p class="text-slate-300 text-sm sm:text-base max-w-2xl leading-relaxed">
+                        Brauzerning o'zida mini-o'yinlarni o'ynang, foydali ilovalarni yuklab oling, 4K o'yin rasmlarini (oboy) saqlang va eng qaynoq o'yin videolarini tomosha qiling.
+                    </p>
+                    <div class="flex flex-wrap items-center gap-4 pt-2">
+                        <button onclick="scrollToContent()" class="px-6 py-3.5 rounded-xl bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 text-slate-950 font-bold text-sm sm:text-base flex items-center gap-2 shadow-lg shadow-cyan-500/25 transition-all hover:scale-105 active:scale-95 cursor-pointer">
+                            <i class="fa-solid fa-rocket"></i> Ko'rish
+                        </button>
+                        <button onclick="launchGame('airplane')" class="px-6 py-3.5 rounded-xl bg-gradient-to-r from-sky-500 to-indigo-600 hover:from-sky-400 hover:to-indigo-500 text-white border border-sky-400/50 font-bold text-sm sm:text-base flex items-center gap-2 shadow-lg shadow-sky-500/25 transition-all hover:scale-105 active:scale-95 cursor-pointer">
+                            <i class="fa-solid fa-jet-fighter-up text-amber-300"></i> Samolyot Jangi 3D
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Hero Right Stats / Quick Cards -->
+                <div class="lg:col-span-5 grid grid-cols-2 gap-4">
+                    <div onclick="filterCategory('games')" class="cursor-pointer bg-slate-900/80 hover:bg-slate-800/90 border border-slate-800 hover:border-cyan-400/50 p-5 rounded-2xl transition-all group">
+                        <div class="w-12 h-12 rounded-xl bg-cyan-500/15 text-cyan-400 flex items-center justify-center text-2xl mb-3 group-hover:scale-110 transition-transform">
+                            <i class="fa-solid fa-gamepad"></i>
+                        </div>
+                        <h3 class="font-bold text-white text-lg">O'yinlar</h3>
+                        <p class="text-xs text-slate-400 mt-1">Onlayn mini-o'yinlar va APK fayllar</p>
+                    </div>
+                    <div onclick="filterCategory('apps')" class="cursor-pointer bg-slate-900/80 hover:bg-slate-800/90 border border-slate-800 hover:border-purple-400/50 p-5 rounded-2xl transition-all group">
+                        <div class="w-12 h-12 rounded-xl bg-purple-500/15 text-purple-400 flex items-center justify-center text-2xl mb-3 group-hover:scale-110 transition-transform">
+                            <i class="fa-solid fa-layer-group"></i>
+                        </div>
+                        <h3 class="font-bold text-white text-lg">Ilovalar</h3>
+                        <p class="text-xs text-slate-400 mt-1">Booster, VPN va foydali dasturlar</p>
+                    </div>
+                    <div onclick="filterCategory('images')" class="cursor-pointer bg-slate-900/80 hover:bg-slate-800/90 border border-slate-800 hover:border-pink-400/50 p-5 rounded-2xl transition-all group">
+                        <div class="w-12 h-12 rounded-xl bg-pink-500/15 text-pink-400 flex items-center justify-center text-2xl mb-3 group-hover:scale-110 transition-transform">
+                            <i class="fa-solid fa-images"></i>
+                        </div>
+                        <h3 class="font-bold text-white text-lg">Rasmlar</h3>
+                        <p class="text-xs text-slate-400 mt-1">4K Gaming Oboylar va Artlar</p>
+                    </div>
+                    <div onclick="filterCategory('videos')" class="cursor-pointer bg-slate-900/80 hover:bg-slate-800/90 border border-slate-800 hover:border-amber-400/50 p-5 rounded-2xl transition-all group">
+                        <div class="w-12 h-12 rounded-xl bg-amber-500/15 text-amber-400 flex items-center justify-center text-2xl mb-3 group-hover:scale-110 transition-transform">
+                            <i class="fa-solid fa-film"></i>
+                        </div>
+                        <h3 class="font-bold text-white text-lg">Videolar</h3>
+                        <p class="text-xs text-slate-400 mt-1">Treylerlar va Gameplay videolar</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Content Section Header -->
+        <section id="contentSection" class="space-y-6">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-800 pb-4">
+                <div>
+                    <h2 id="sectionTitle" class="text-2xl font-bold text-white flex items-center gap-2.5">
+                        <span class="w-2 h-7 rounded-full bg-gradient-to-b from-cyan-400 to-purple-500"></span>
+                        Barcha Materiallar
+                    </h2>
+                    <p id="sectionSubtitle" class="text-sm text-slate-400 mt-1">SARDOR GAMES to'plamidagi barcha o'yin, ilova, rasm va videolar</p>
+                </div>
+                <div class="text-sm text-slate-400 bg-slate-900 px-3.5 py-1.5 rounded-xl border border-slate-800 self-start sm:self-auto">
+                    Topildi: <span id="itemCount" class="text-cyan-400 font-bold">0</span> ta
+                </div>
+            </div>
+
+            <!-- Interactive Content Cards Grid -->
+            <div id="contentGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+                <!-- Cards injected dynamically via JavaScript -->
+            </div>
+
+            <!-- Empty Search State -->
+            <div id="emptyState" class="hidden text-center py-16 bg-slate-900/40 rounded-3xl border border-slate-800/80">
+                <div class="w-16 h-16 rounded-2xl bg-slate-800 text-slate-400 flex items-center justify-center text-3xl mx-auto mb-4">
+                    <i class="fa-solid fa-ghost"></i>
+                </div>
+                <h3 class="text-xl font-bold text-white">Hech narsa topilmadi</h3>
+                <p class="text-slate-400 text-sm mt-1 max-w-md mx-auto">Qidiruv so'zini o'zgartirib ko'ring yoki "+ Yangi qo'shish" tugmasi orqali o'zingiz kontent qo'shing.</p>
+                <button onclick="resetFilters()" class="mt-5 px-5 py-2.5 rounded-xl bg-cyan-500/20 text-cyan-300 border border-cyan-500/40 hover:bg-cyan-500/30 text-sm font-semibold transition-all">
+                    Barchasini ko'rsatish
+                </button>
+            </div>
+        </section>
+    </main>
+
+    <!-- ==================== FOOTER ==================== -->
+    <footer class="mt-16 border-t border-slate-800/80 bg-[#05070f] py-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div class="flex items-center gap-2.5">
+                <i class="fa-solid fa-gamepad text-cyan-400 text-xl"></i>
+                <span class="font-gaming font-bold text-lg text-white">SARDOR GAMES</span>
+            </div>
+            <p class="text-slate-400 text-sm text-center">
+                &copy; 2026 SARDOR GAMES. Barcha huquqlar himoyalangan. O'yinlar, Ilovalar, Rasmlar va Videolar portali.
+            </p>
+            <div class="flex items-center gap-3">
+                <button onclick="openToast('Telegram kanalimiz tez orada ishga tushadi!')" class="w-9 h-9 rounded-xl bg-slate-900 hover:bg-cyan-500/20 text-slate-400 hover:text-cyan-400 border border-slate-800 flex items-center justify-center transition-all">
+                    <i class="fa-brands fa-telegram"></i>
+                </button>
+                <button onclick="openToast('YouTube kanalimizga obuna bo\'ling!')" class="w-9 h-9 rounded-xl bg-slate-900 hover:bg-red-500/20 text-slate-400 hover:text-red-400 border border-slate-800 flex items-center justify-center transition-all">
+                    <i class="fa-brands fa-youtube"></i>
+                </button>
+                <button onclick="openToast('Instagram: @sardorgames')" class="w-9 h-9 rounded-xl bg-slate-900 hover:bg-pink-500/20 text-slate-400 hover:text-pink-400 border border-slate-800 flex items-center justify-center transition-all">
+                    <i class="fa-brands fa-instagram"></i>
+                </button>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ==================== INTERACTIVE MODALS ==================== -->
+
+    <!-- 1. UNIVERSAL PREVIEW / GAME / VIDEO / DOWNLOAD MODAL -->
+    <div id="actionModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/85 backdrop-blur-md">
+        <div id="actionModalDialog" class="bg-[#0f1426] border border-slate-700/80 rounded-3xl max-w-2xl w-full overflow-hidden shadow-2xl shadow-cyan-500/10 transform transition-all">
+            <!-- Modal Header -->
+            <div class="flex items-center justify-between px-6 py-4 border-b border-slate-800 bg-slate-900/70">
+                <div class="flex items-center gap-3">
+                    <span id="modalBadge" class="px-2.5 py-1 rounded-lg text-xs font-bold uppercase bg-cyan-500/20 text-cyan-300">O'YIN</span>
+                    <h3 id="modalTitle" class="font-bold text-lg text-white truncate">Sarlavha</h3>
+                </div>
+                <button onclick="closeActionModal()" class="w-9 h-9 rounded-xl bg-slate-800 hover:bg-red-500/20 text-slate-400 hover:text-red-400 flex items-center justify-center transition-all cursor-pointer">
+                    <i class="fa-solid fa-xmark text-lg"></i>
+                </button>
+            </div>
+            
+            <!-- Modal Dynamic Body -->
+            <div id="modalBody" class="p-6 max-h-[85vh] overflow-y-auto">
+                <!-- Content dynamically inserted -->
+            </div>
+        </div>
+    </div>
+
+    <!-- 2. ADD NEW CONTENT MODAL ('+ Yangi qo'shish') -->
+    <div id="addModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/85 backdrop-blur-md">
+        <div class="bg-[#0f1426] border border-slate-700/80 rounded-3xl max-w-lg w-full overflow-hidden shadow-2xl">
+            <div class="flex items-center justify-between px-6 py-4 border-b border-slate-800 bg-slate-900/70">
+                <h3 class="font-bold text-lg text-white flex items-center gap-2">
+                    <i class="fa-solid fa-circle-plus text-cyan-400"></i> Yangi Kontent Qo'shish
+                </h3>
+                <button onclick="closeAddModal()" class="w-9 h-9 rounded-xl bg-slate-800 hover:bg-red-500/20 text-slate-400 hover:text-red-400 flex items-center justify-center transition-all cursor-pointer">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <form id="addContentForm" onsubmit="submitNewContent(event)" class="p-6 space-y-4">
+                <div>
+                    <label class="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-1.5">Bo'limni tanlang</label>
+                    <select id="newCategory" required class="w-full bg-slate-900 border border-slate-700 focus:border-cyan-400 rounded-xl px-4 py-2.5 text-sm text-white outline-none">
+                        <option value="games">🎮 O'yin (Game)</option>
+                        <option value="apps">📱 Ilova (App)</option>
+                        <option value="images">🖼️ Rasm / Oboy (Image)</option>
+                        <option value="videos">🎬 Video (Video)</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-1.5">Nomi</label>
+                    <input type="text" id="newTitle" required placeholder="Masalan: GTA VI Trailer yoki Cyber Oboy 4K" class="w-full bg-slate-900 border border-slate-700 focus:border-cyan-400 rounded-xl px-4 py-2.5 text-sm text-white outline-none">
+                </div>
+
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-1.5">Hajmi / Davomiyligi</label>
+                        <input type="text" id="newMeta" placeholder="Masalan: 120 MB yoki 04:15" class="w-full bg-slate-900 border border-slate-700 focus:border-cyan-400 rounded-xl px-4 py-2.5 text-sm text-white outline-none">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-1.5">Reyting (1 - 5)</label>
+                        <input type="number" id="newRating" step="0.1" min="1" max="5" value="4.9" class="w-full bg-slate-900 border border-slate-700 focus:border-cyan-400 rounded-xl px-4 py-2.5 text-sm text-white outline-none">
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-1.5">Rasm havolasi (ixtiyoriy)</label>
+                    <input type="url" id="newImageUrl" placeholder="https://... (bo'sh qolsa avtomatik rasm qo'yiladi)" class="w-full bg-slate-900 border border-slate-700 focus:border-cyan-400 rounded-xl px-4 py-2.5 text-sm text-white outline-none">
+                </div>
+
+                <div>
+                    <label class="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-1.5">Qisqacha tavsif</label>
+                    <textarea id="newDesc" rows="2" required placeholder="Ushbu o'yin, ilova, rasm yoki video haqida qisqacha ma'lumot..." class="w-full bg-slate-900 border border-slate-700 focus:border-cyan-400 rounded-xl px-4 py-2.5 text-sm text-white outline-none"></textarea>
+                </div>
+
+                <div class="flex items-center justify-end gap-3 pt-2">
+                    <button type="button" onclick="closeAddModal()" class="px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 text-sm font-semibold transition-all">Bekor qilish</button>
+                    <button type="submit" class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-cyan-500 to-purple-600 hover:from-cyan-400 hover:to-purple-500 text-white text-sm font-bold shadow-lg shadow-cyan-500/20 transition-all">Portalga Qo'shish</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- TOAST NOTIFICATION -->
+    <div id="toastBox" class="fixed bottom-5 right-5 z-50 transform translate-y-24 opacity-0 transition-all duration-300 pointer-events-none">
+        <div class="bg-slate-900/95 border border-cyan-400/50 text-white px-5 py-3.5 rounded-2xl shadow-2xl flex items-center gap-3 backdrop-blur-md">
+            <i class="fa-solid fa-circle-check text-cyan-400 text-lg"></i>
+            <span id="toastMessage" class="text-sm font-medium">Xabar</span>
+        </div>
+    </div>
+
+    <!-- ==================== JAVASCRIPT LOGIC & MINI-GAMES ==================== -->
+    <script>
+        // Initial Portal Data (Games, Apps, Images, Videos)
+        let portalItems = [
+            // --- O'YINLAR (GAMES) ---
+            {
+                id: 'g_plane',
+                category: 'games',
+                title: 'Samolyot Jangi 3D (Sky Ace)',
+                meta: '3D Havo Jangi • Kunduzgi Osmon',
+                rating: '5.0',
+                playable: 'airplane',
+                badge: 'YANGI 3D O\'YIN',
+                gradient: 'from-sky-400 to-blue-700',
+                icon: 'fa-jet-fighter-up',
+                image: 'https://images.unsplash.com/photo-1559128010-7c1ad6e1b6a5?auto=format&fit=crop&w=800&q=80',
+                desc: 'Yorug\' kunduzgi osmon va bulutlar orasida qiruvchi samolyotni boshqaring! Dushman samolyotlarini nishonga oling va urib tushiring.'
+            },
+            {
+                id: 'g1',
+                category: 'games',
+                title: 'Neon Iloncha (Cyber Snake)',
+                meta: 'Onlayn O\'yin • Brauzerda',
+                rating: '4.9',
+                playable: 'snake',
+                badge: 'JONLI O\'YIN',
+                gradient: 'from-cyan-500 to-blue-700',
+                icon: 'fa-staff-snake',
+                image: 'https://images.unsplash.com/photo-1550745165-9bc0b252726f?auto=format&fit=crop&w=800&q=80',
+                desc: 'Klassik Iloncha o\'yinining zamonaviy neon talqini! Hoziroq brauzerning o\'zida o\'ynab rekord o\'rnating.'
+            },
+            {
+                id: 'g2',
+                category: 'games',
+                title: 'Kiber Xotira (Memory Match)',
+                meta: 'Onlayn O\'yin • Aql charxi',
+                rating: '4.8',
+                playable: 'memory',
+                badge: 'JONLI O\'YIN',
+                gradient: 'from-purple-500 to-indigo-700',
+                icon: 'fa-brain',
+                image: 'https://images.unsplash.com/photo-1614294148960-9aa740632a87?auto=format&fit=crop&w=800&q=80',
+                desc: 'Bir xil o\'yin belgilarini toping va xotirangizni sinab ko\'ring. Eng kam yurish bilan g\'olib bo\'ling!'
+            },
+            {
+                id: 'g3',
+                category: 'games',
+                title: 'Cyber Drift: Toshkent Trassasi',
+                meta: '840 MB • v2.4 APK',
+                rating: '4.9',
+                playable: null,
+                badge: 'TOP O\'YIN',
+                gradient: 'from-emerald-500 to-teal-700',
+                icon: 'fa-car-burst',
+                image: 'https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&w=800&q=80',
+                desc: 'Yuqori grafikali poyga o\'yini. Tungi shahar ko\'chalarida drift qiling va avtomobilingizni tyuning qiling.'
+            },
+            {
+                id: 'g4',
+                category: 'games',
+                title: 'Kosmik Jangchi 3D',
+                meta: '415 MB • v1.8 APK',
+                rating: '4.7',
+                playable: null,
+                badge: 'ACTION',
+                gradient: 'from-orange-500 to-red-700',
+                icon: 'fa-jet-fighter-up',
+                image: 'https://images.unsplash.com/photo-1538481199705-c710c4e965fc?auto=format&fit=crop&w=800&q=80',
+                desc: 'Galaktikani bosqinchilardan himoya qiling. Kuchli lazer qurollari va 50 dan ortiq missiyalar.'
+            },
+
+            // --- ILOVALAR (APPS) ---
+            {
+                id: 'a1',
+                category: 'apps',
+                title: 'Sardor Game Booster Pro',
+                meta: '24 MB • v5.2 Pro',
+                rating: '5.0',
+                badge: 'ILOVA',
+                gradient: 'from-purple-600 to-pink-600',
+                icon: 'fa-gauge-high',
+                image: 'https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?auto=format&fit=crop&w=800&q=80',
+                desc: 'O\'yinlarda FPS ni oshiruvchi va qotishlarni (lag) bartaraf etuvchi maxsus tezlashtiruvchi ilova.'
+            },
+            {
+                id: 'a2',
+                category: 'apps',
+                title: 'Ultra Screen Recorder 60FPS',
+                meta: '38 MB • v3.1',
+                rating: '4.8',
+                badge: 'ILOVA',
+                gradient: 'from-blue-600 to-cyan-600',
+                icon: 'fa-video',
+                image: 'https://images.unsplash.com/photo-1593305841991-05c297ba4575?auto=format&fit=crop&w=800&q=80',
+                desc: 'O\'yin jarayonlarini suv belgisisiz (watermark) Full HD 60FPS sifatda ovozi bilan yozib oling.'
+            },
+            {
+                id: 'a3',
+                category: 'apps',
+                title: 'CyberShield Gaming VPN',
+                meta: '19 MB • v4.0',
+                rating: '4.7',
+                badge: 'ILOVA',
+                gradient: 'from-indigo-600 to-purple-800',
+                icon: 'fa-shield-halved',
+                image: 'https://images.unsplash.com/photo-1563986768609-322da13575f3?auto=format&fit=crop&w=800&q=80',
+                desc: 'Onlayn o\'yinlar uchun past ping va yuqori tezlikni ta\'minlovchi xavfsiz VPN xizmati.'
+            },
+
+            // --- RASMLAR (IMAGES / WALLPAPERS) ---
+            {
+                id: 'i1',
+                category: 'images',
+                title: 'Neon Samurai 4K Oboy',
+                meta: '3840x2160 • 4K UHD',
+                rating: '5.0',
+                badge: '4K RASM',
+                gradient: 'from-pink-500 to-rose-700',
+                icon: 'fa-image',
+                image: 'https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=1000&q=85',
+                desc: 'Kompyuter va telefon ekrani uchun yuqori aniqlikdagi cyberpunk uslubidagi neon rasm.'
+            },
+            {
+                id: 'i2',
+                category: 'images',
+                title: 'Gaming Setup RGB Dark',
+                meta: '4096x2304 • Ultra HD',
+                rating: '4.9',
+                badge: '4K RASM',
+                gradient: 'from-cyan-500 to-purple-700',
+                icon: 'fa-desktop',
+                image: 'https://images.unsplash.com/photo-1598550476439-6847785fcea6?auto=format&fit=crop&w=1000&q=85',
+                desc: 'Haqiqiy geymerlar xonasi va RGB yoritgichli kuchli kompyuter jamlanmasi surati.'
+            },
+            {
+                id: 'i3',
+                category: 'images',
+                title: 'Kosmik Geympad Art',
+                meta: '3840x2160 • 4K UHD',
+                rating: '4.8',
+                badge: '4K RASM',
+                gradient: 'from-violet-600 to-fuchsia-700',
+                icon: 'fa-gamepad',
+                image: 'https://images.unsplash.com/photo-1600861194942-f883de0dfe96?auto=format&fit=crop&w=1000&q=85',
+                desc: 'Futuristik geympad va yorqin neon chiziqlar uyg\'unligidagi ajoyib fon rasmi.'
+            },
+
+            // --- VIDEOLAR (VIDEOS) ---
+            {
+                id: 'v1',
+                category: 'videos',
+                title: 'Cyberpunk 2088 — Rasmiy Treyler',
+                meta: '03:45 • 4K 60FPS',
+                rating: '5.0',
+                badge: 'VIDEO',
+                gradient: 'from-amber-500 to-orange-700',
+                icon: 'fa-play',
+                image: 'https://images.unsplash.com/photo-1511512578047-dfb367046420?auto=format&fit=crop&w=800&q=80',
+                desc: 'Yilning eng kutilgan o\'yini treyleri! Yangi lokatsiyalar, qurollar va grafik imkoniyatlar sharhi.'
+            },
+            {
+                id: 'v2',
+                category: 'videos',
+                title: 'TOP 10 Eng Kuchli O\'yin Momentlari',
+                meta: '08:20 • Full HD',
+                rating: '4.9',
+                badge: 'VIDEO',
+                gradient: 'from-red-500 to-pink-700',
+                icon: 'fa-fire',
+                image: 'https://images.unsplash.com/photo-1542751110-97427bbecf20?auto=format&fit=crop&w=800&q=80',
+                desc: 'Sardor Games kanalining eng hayajonli va kulgili o\'yin lahzalari jamlanmasi.'
+            }
+        ];
+
+        let currentCategory = 'all';
+        let currentSearch = '';
+        let activeGameLoop = null; // Stores interval for Snake/Video
+        let activeGameCleanup = null; // Stores cleanup callback for 3D Three.js game
+
+        // ==================== RENDER & FILTERING ====================
+        function renderGrid() {
+            const grid = document.getElementById('contentGrid');
+            const emptyState = document.getElementById('emptyState');
+            const itemCount = document.getElementById('itemCount');
+
+            const filtered = portalItems.filter(item => {
+                const matchCat = currentCategory === 'all' || item.category === currentCategory;
+                const q = currentSearch.toLowerCase().trim();
+                const matchSearch = !q || 
+                    item.title.toLowerCase().includes(q) || 
+                    item.desc.toLowerCase().includes(q) ||
+                    item.meta.toLowerCase().includes(q);
+                return matchCat && matchSearch;
+            });
+
+            itemCount.textContent = filtered.length;
+
+            if (filtered.length === 0) {
+                grid.innerHTML = '';
+                emptyState.classList.remove('hidden');
+                return;
+            }
+
+            emptyState.classList.add('hidden');
+            grid.innerHTML = filtered.map(item => {
+                // Determine button text and icon based on category
+                let actionBtnHtml = '';
+                if (item.category === 'games') {
+                    if (item.playable) {
+                        actionBtnHtml = `
+                            <button onclick="launchGame('${item.playable}')" class="w-full py-2.5 px-4 rounded-xl bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 text-slate-950 font-bold text-sm flex items-center justify-center gap-2 shadow-lg shadow-cyan-500/20 transition-all cursor-pointer">
+                                <i class="fa-solid fa-play"></i> Hoziroq O'ynash
+                            </button>`;
+                    } else {
+                        actionBtnHtml = `
+                            <button onclick="openDownloadSim('${item.id}')" class="w-full py-2.5 px-4 rounded-xl bg-slate-800 hover:bg-cyan-500 hover:text-slate-950 text-cyan-300 border border-cyan-500/40 font-semibold text-sm flex items-center justify-center gap-2 transition-all cursor-pointer">
+                                <i class="fa-solid fa-download"></i> Yuklab olish
+                            </button>`;
+                    }
+                } else if (item.category === 'apps') {
+                    actionBtnHtml = `
+                        <button onclick="openDownloadSim('${item.id}')" class="w-full py-2.5 px-4 rounded-xl bg-gradient-to-r from-purple-600 to-indigo-600 hover:from-purple-500 hover:to-indigo-500 text-white font-semibold text-sm flex items-center justify-center gap-2 shadow-lg shadow-purple-600/20 transition-all cursor-pointer">
+                            <i class="fa-solid fa-download"></i> Ilovani Yuklash
+                        </button>`;
+                } else if (item.category === 'images') {
+                    actionBtnHtml = `
+                        <button onclick="openImagePreview('${item.id}')" class="w-full py-2.5 px-4 rounded-xl bg-gradient-to-r from-pink-600 to-rose-600 hover:from-pink-500 hover:to-rose-500 text-white font-semibold text-sm flex items-center justify-center gap-2 shadow-lg shadow-pink-600/20 transition-all cursor-pointer">
+                            <i class="fa-solid fa-expand"></i> Rasmni Ko'rish
+                        </button>`;
+                } else if (item.category === 'videos') {
+                    actionBtnHtml = `
+                        <button onclick="openVideoPlayer('${item.id}')" class="w-full py-2.5 px-4 rounded-xl bg-gradient-to-r from-amber-500 to-orange-600 hover:from-amber-400 hover:to-orange-500 text-slate-950 font-bold text-sm flex items-center justify-center gap-2 shadow-lg shadow-amber-500/20 transition-all cursor-pointer">
+                            <i class="fa-solid fa-circle-play"></i> Videoni Ko'rish
+                        </button>`;
+                }
+
+                return `
+                <article class="group bg-cyber-card hover:bg-cyber-cardHover border border-slate-800/90 hover:border-cyan-400/50 rounded-2xl overflow-hidden flex flex-col justify-between transition-all duration-300 hover:-translate-y-1.5 neon-border">
+                    <div>
+                        <!-- Thumbnail Image -->
+                        <div class="relative h-44 overflow-hidden bg-slate-900">
+                            <img 
+                                src="${item.image}" 
+                                alt="${item.title}" 
+                                onerror="this.onerror=null;this.src='https://placehold.co/600x400/0f1426/00f2fe?text=SARDOR+GAMES';"
+                                class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
+                            >
+                            <div class="absolute inset-0 bg-gradient-to-t from-[#0f1426] via-transparent to-transparent opacity-90"></div>
+                            
+                            <!-- Top Badges -->
+                            <div class="absolute top-3 left-3 right-3 flex items-center justify-between">
+                                <span class="px-2.5 py-1 rounded-lg text-[11px] font-bold tracking-wider uppercase bg-slate-950/80 backdrop-blur-md text-cyan-300 border border-cyan-400/30">
+                                    ${item.badge}
+                                </span>
+                                <span class="px-2 py-1 rounded-lg text-xs font-bold bg-slate-950/80 backdrop-blur-md text-amber-400 flex items-center gap-1">
+                                    <i class="fa-solid fa-star text-[10px]"></i> ${item.rating}
+                                </span>
+                            </div>
+
+                            <!-- Center Play Overlay for Videos or Playable Games -->
+                            ${(item.category === 'videos' || item.playable) ? `
+                            <div onclick="${item.playable ? `launchGame('${item.playable}')` : `openVideoPlayer('${item.id}')`}" class="absolute inset-0 flex items-center justify-center bg-slate-950/30 opacity-0 group-hover:opacity-100 transition-opacity cursor-pointer">
+                                <div class="w-12 h-12 rounded-full bg-cyan-400 text-slate-950 flex items-center justify-center text-lg shadow-lg shadow-cyan-400/50 transform scale-90 group-hover:scale-100 transition-transform">
+                                    <i class="fa-solid fa-play ml-0.5"></i>
+                                </div>
+                            </div>` : ''}
+                        </div>
+
+                        <!-- Card Content -->
+                        <div class="p-5 pb-3">
+                            <div class="text-xs font-medium text-slate-400 mb-1 flex items-center gap-1.5">
+                                <i class="fa-solid ${item.icon} text-cyan-400"></i>
+                                <span>${item.meta}</span>
+                            </div>
+                            <h3 class="font-bold text-lg text-white group-hover:text-cyan-300 transition-colors line-clamp-1">${item.title}</h3>
+                            <p class="text-slate-400 text-xs sm:text-sm mt-2 line-clamp-2 leading-relaxed">${item.desc}</p>
+                        </div>
+                    </div>
+
+                    <!-- Card Footer Action -->
+                    <div class="p-5 pt-2">
+                        ${actionBtnHtml}
+                    </div>
+                </article>
+                `;
+            }).join('');
+        }
+
+        function filterCategory(cat) {
+            currentCategory = cat;
+            
+            // Update active tab styling
+            document.querySelectorAll('.cat-btn').forEach(btn => {
+                if (btn.dataset.cat === cat) {
+                    btn.className = 'cat-btn active flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-semibold whitespace-nowrap transition-all bg-cyan-500/20 text-cyan-300 border border-cyan-400/50 shadow-sm shadow-cyan-500/20';
+                } else {
+                    btn.className = 'cat-btn flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-semibold whitespace-nowrap transition-all bg-slate-900/70 text-slate-400 border border-slate-800 hover:text-white hover:border-slate-700';
+                }
+            });
+
+            // Update Section Headings
+            const titles = {
+                all: ['Barcha Materiallar', 'SARDOR GAMES to\'plamidagi barcha o\'yin, ilova, rasm va videolar'],
+                games: ['O\'yinlar Bo\'limi', 'Brauzerda o\'ynaladigan mini-o\'yinlar va eng sara o\'yin to\'plamlari'],
+                apps: ['Foydali Ilovalar', 'Geymerlar va smartfonlar uchun eng kerakli dasturlar'],
+                images: ['4K O\'yin Rasmlari (Oboylar)', 'Yuqori sifatli gaming fon rasmlari va san\'at asarlari'],
+                videos: ['O\'yin Videolari va Treylerlar', 'Eng qaynoq o\'yin sharhlari, treylerlar va qiziqarli videolar']
+            };
+            document.getElementById('sectionTitle').innerHTML = `<span class="w-2 h-7 rounded-full bg-gradient-to-b from-cyan-400 to-purple-500"></span> ${titles[cat][0]}`;
+            document.getElementById('sectionSubtitle').textContent = titles[cat][1];
+
+            renderGrid();
+        }
+
+        function handleSearch(val) {
+            currentSearch = val;
+            renderGrid();
+        }
+
+        function resetFilters() {
+            currentSearch = '';
+            document.getElementById('searchInput').value = '';
+            filterCategory('all');
+        }
+
+        function scrollToContent() {
+            document.getElementById('contentSection').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // ==================== MODAL CONTROLLERS ====================
+        function openActionModal(badge, title, bodyHtml, isWide = false) {
+            stopActiveGames();
+            const dialog = document.getElementById('actionModalDialog');
+            if (dialog) {
+                dialog.classList.toggle('max-w-5xl', isWide);
+                dialog.classList.toggle('max-w-2xl', !isWide);
+            }
+            document.getElementById('modalBadge').textContent = badge;
+            document.getElementById('modalTitle').textContent = title;
+            document.getElementById('modalBody').innerHTML = bodyHtml;
+            const modal = document.getElementById('actionModal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeActionModal() {
+            stopActiveGames();
+            if (document.fullscreenElement) {
+                document.exitFullscreen().catch(() => {});
+            }
+            const modal = document.getElementById('actionModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+            document.getElementById('modalBody').innerHTML = '';
+        }
+
+        function stopActiveGames() {
+            if (activeGameLoop) {
+                clearInterval(activeGameLoop);
+                activeGameLoop = null;
+            }
+            if (typeof activeGameCleanup === 'function') {
+                activeGameCleanup();
+                activeGameCleanup = null;
+            }
+        }
+
+        // ==================== 1. DOWNLOAD SIMULATION (APPS & GAMES) ====================
+        function openDownloadSim(itemId) {
+            const item = portalItems.find(x => x.id === itemId);
+            if (!item) return;
+
+            const html = `
+                <div class="space-y-5 text-center">
+                    <img src="${item.image}" onerror="this.onerror=null;this.src='https://placehold.co/600x300/0f1426/00f2fe?text=SARDOR+GAMES';" class="w-full h-44 object-cover rounded-2xl border border-slate-800">
+                    <div>
+                        <h4 class="text-xl font-bold text-white">${item.title}</h4>
+                        <p class="text-sm text-cyan-400 mt-1">${item.meta} • Reyting: ⭐ ${item.rating}</p>
+                        <p class="text-sm text-slate-300 mt-3">${item.desc}</p>
+                    </div>
+                    
+                    <div id="dlProgressContainer" class="bg-slate-900 p-4 rounded-2xl border border-slate-800 space-y-2">
+                        <div class="flex justify-between text-xs font-semibold">
+                            <span id="dlStatusText" class="text-cyan-300">Serverga ulanmoqda...</span>
+                            <span id="dlPercentText" class="text-white">0%</span>
+                        </div>
+                        <div class="w-full h-3 bg-slate-800 rounded-full overflow-hidden">
+                            <div id="dlBar" class="h-full bg-gradient-to-r from-cyan-400 to-purple-500 w-0 transition-all duration-200"></div>
+                        </div>
+                    </div>
+
+                    <div id="dlCompleteActions" class="hidden pt-2">
+                        <button onclick="closeActionModal(); openToast('${item.title} muvaffaqiyatli yuklab olindi!')" class="w-full py-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-sm transition-all cursor-pointer">
+                            <i class="fa-solid fa-check-circle mr-1"></i> Tayyor! Oynani yopish
+                        </button>
+                    </div>
+                </div>
+            `;
+            openActionModal('YUKLAB OLISH', item.title, html);
+
+            // Simulate download progress
+            let progress = 0;
+            const interval = setInterval(() => {
+                progress += Math.floor(Math.random() * 18) + 8;
+                if (progress >= 100) {
+                    progress = 100;
+                    clearInterval(interval);
+                    const statusEl = document.getElementById('dlStatusText');
+                    const completeEl = document.getElementById('dlCompleteActions');
+                    if (statusEl) statusEl.textContent = 'Yuklab olish yakunlandi!';
+                    if (completeEl) completeEl.classList.remove('hidden');
+                } else {
+                    const statusEl = document.getElementById('dlStatusText');
+                    if (statusEl) statusEl.textContent = 'SARDOR GAMES serveridan yuklanmoqda...';
+                }
+                const barEl = document.getElementById('dlBar');
+                const pctEl = document.getElementById('dlPercentText');
+                if (barEl) barEl.style.width = progress + '%';
+                if (pctEl) pctEl.textContent = progress + '%';
+            }, 250);
+        }
+
+        // ==================== 2. IMAGE PREVIEW & DOWNLOAD ====================
+        function openImagePreview(itemId) {
+            const item = portalItems.find(x => x.id === itemId);
+            if (!item) return;
+
+            const html = `
+                <div class="space-y-4">
+                    <div class="rounded-2xl overflow-hidden border border-slate-700 bg-slate-950">
+                        <img src="${item.image}" onerror="this.onerror=null;this.src='https://placehold.co/800x500/0f1426/00f2fe?text=4K+WALLPAPER';" class="w-full max-h-[55vh] object-contain mx-auto">
+                    </div>
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-slate-900/80 p-4 rounded-2xl border border-slate-800">
+                        <div>
+                            <h4 class="font-bold text-white">${item.title}</h4>
+                            <p class="text-xs text-slate-400 mt-0.5">${item.meta} • ${item.desc}</p>
+                        </div>
+                        <a href="${item.image}" download="${item.title}.jpg" target="_blank" onclick="openToast('Rasm yuklab olinmoqda...')" class="shrink-0 px-5 py-2.5 rounded-xl bg-gradient-to-r from-pink-500 to-purple-600 hover:from-pink-400 hover:to-purple-500 text-white font-bold text-sm flex items-center justify-center gap-2 transition-all">
+                            <i class="fa-solid fa-download"></i> 4K Yuklash
+                        </a>
+                    </div>
+                </div>
+            `;
+            openActionModal('4K RASM', item.title, html);
+        }
+
+        // ==================== 3. INTERACTIVE VIDEO PLAYER ====================
+        function openVideoPlayer(itemId) {
+            const item = portalItems.find(x => x.id === itemId);
+            if (!item) return;
+
+            const html = `
+                <div class="space-y-4">
+                    <div class="relative rounded-2xl overflow-hidden border border-slate-700 bg-black aspect-video flex flex-col items-center justify-center group">
+                        <canvas id="videoSimCanvas" class="w-full h-full block"></canvas>
+                        <div class="absolute bottom-0 inset-x-0 bg-gradient-to-t from-black/90 via-black/50 to-transparent p-4 flex items-center justify-between">
+                            <div class="flex items-center gap-3">
+                                <button id="vidToggleBtn" onclick="toggleSimVideo()" class="w-10 h-10 rounded-full bg-cyan-400 text-slate-950 flex items-center justify-center font-bold cursor-pointer">
+                                    <i class="fa-solid fa-pause"></i>
+                                </button>
+                                <div>
+                                    <p class="text-xs font-bold text-cyan-300">SARDOR GAMES HD PLAYER</p>
+                                    <p class="text-xs text-slate-300">${item.title}</p>
+                                </div>
+                            </div>
+                            <span class="px-2.5 py-1 rounded bg-red-600 text-white text-[10px] font-bold uppercase tracking-wider animate-pulse">LIVE STREAM</span>
+                        </div>
+                    </div>
+                    <p class="text-sm text-slate-300">${item.desc}</p>
+                </div>
+            `;
+            openActionModal('VIDEO PLEYER', item.title, html);
+            startSimulatedVideoCanvas(item.title);
+        }
+
+        let isVideoPlaying = true;
+        function toggleSimVideo() {
+            isVideoPlaying = !isVideoPlaying;
+            const btn = document.getElementById('vidToggleBtn');
+            if (btn) {
+                btn.innerHTML = isVideoPlaying ? '<i class="fa-solid fa-pause"></i>' : '<i class="fa-solid fa-play"></i>';
+            }
+        }
+
+        function startSimulatedVideoCanvas(title) {
+            isVideoPlaying = true;
+            const canvas = document.getElementById('videoSimCanvas');
+            if (!canvas) return;
+            const ctx = canvas.getContext('2d');
+            canvas.width = 640;
+            canvas.height = 360;
+            let frame = 0;
+
+            activeGameLoop = setInterval(() => {
+                if (!isVideoPlaying) return;
+                frame++;
+                // Cyberpunk animated equalizer / starfield trailer effect
+                ctx.fillStyle = '#070913';
+                ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+                // Moving neon grid
+                ctx.strokeStyle = 'rgba(0, 242, 254, 0.2)';
+                ctx.lineWidth = 1;
+                for (let x = 0; x < canvas.width; x += 40) {
+                    ctx.beginPath();
+                    ctx.moveTo(x, 0);
+                    ctx.lineTo(x, canvas.height);
+                    ctx.stroke();
+                }
+                const offset = (frame * 2) % 40;
+                for (let y = offset; y < canvas.height; y += 40) {
+                    ctx.beginPath();
+                    ctx.moveTo(0, y);
+                    ctx.lineTo(canvas.width, y);
+                    ctx.stroke();
+                }
+
+                // Animated sound/action bars
+                const barCount = 24;
+                const barWidth = canvas.width / barCount;
+                for (let i = 0; i < barCount; i++) {
+                    const h = Math.abs(Math.sin((frame * 0.08) + i * 0.4)) * 120 + 20;
+                    const grad = ctx.createLinearGradient(0, canvas.height - h, 0, canvas.height);
+                    grad.addColorStop(0, '#00f2fe');
+                    grad.addColorStop(1, '#9d4edd');
+                    ctx.fillStyle = grad;
+                    ctx.fillRect(i * barWidth + 4, canvas.height / 2 - h / 2, barWidth - 8, h);
+                }
+
+                // Overlay Title Text
+                ctx.fillStyle = '#ffffff';
+                ctx.font = 'bold 20px Orbitron, sans-serif';
+                ctx.textAlign = 'center';
+                ctx.fillText('SARDOR GAMES TV', canvas.width / 2, 65);
+                ctx.font = '14px Inter, sans-serif';
+                ctx.fillStyle = '#00f2fe';
+                ctx.fillText(title, canvas.width / 2, 92);
+            }, 30);
+        }
+
+        // ==================== 4. PLAYABLE MINI-GAMES ====================
+        function launchGame(gameType) {
+            if (gameType === 'airplane') {
+                initAirplaneGame();
+            } else if (gameType === 'snake') {
+                initSnakeGame();
+            } else if (gameType === 'memory') {
+                initMemoryGame();
+            }
+        }
+
+        // --- MINI-GAME 0: SAMOLYOT JANGI 3D (DAYTIME SKY DOGFIGHT) ---
+        function initAirplaneGame() {
+            const html = `
+                <div id="airplaneGameWrapper" class="relative w-full h-[66vh] min-h-[440px] rounded-2xl overflow-hidden border-2 border-sky-400/50 bg-sky-400 select-none shadow-2xl">
+                    <!-- 3D Three.js Mount Container -->
+                    <div id="airplaneCanvasHost" class="w-full h-full"></div>
+
+                    <!-- 2D Tactical HUD Overlay Canvas (Target Boxes, Off-screen Arrows, Radar) -->
+                    <canvas id="airplaneHudCanvas" class="absolute inset-0 w-full h-full pointer-events-none"></canvas>
+
+                    <!-- Top Flight HUD -->
+                    <div class="absolute top-3 left-3 right-3 flex flex-wrap items-start justify-between gap-2 pointer-events-none">
+                        <div class="flex items-center gap-2 sm:gap-3 bg-slate-950/80 backdrop-blur-md border border-sky-400/40 px-3.5 py-2 rounded-xl text-white shadow-lg">
+                            <div>
+                                <div class="text-[10px] uppercase tracking-wider text-sky-300">Ochko</div>
+                                <div id="planeScore" class="font-gaming text-base sm:text-lg font-bold text-amber-300">0</div>
+                            </div>
+                            <div class="w-px h-7 bg-slate-700"></div>
+                            <div>
+                                <div class="text-[10px] uppercase tracking-wider text-sky-300">Dushmanlar</div>
+                                <div id="planeKills" class="font-gaming text-base sm:text-lg font-bold text-red-400">0</div>
+                            </div>
+                            <div class="w-px h-7 bg-slate-700"></div>
+                            <div>
+                                <div class="text-[10px] uppercase tracking-wider text-sky-300">To'lqin</div>
+                                <div id="planeWave" class="font-gaming text-base sm:text-lg font-bold text-cyan-300">1</div>
+                            </div>
+                            <div class="hidden md:block w-px h-7 bg-slate-700"></div>
+                            <div class="hidden md:block">
+                                <div class="text-[10px] uppercase tracking-wider text-sky-300">Balandlik • Tezlik</div>
+                                <div class="text-xs font-bold text-emerald-300"><span id="planeAlt">1200</span>m • <span id="planeSpeed">640</span> km/s</div>
+                            </div>
+                        </div>
+
+                        <!-- Health Bar, Sound, Fullscreen & Exit Controls -->
+                        <div class="flex items-center gap-2 pointer-events-auto">
+                            <div class="bg-slate-950/80 backdrop-blur-md border border-sky-400/40 px-3 py-2 rounded-xl">
+                                <div class="flex items-center justify-between text-[10px] font-bold text-slate-200 mb-1">
+                                    <span>JON (HP)</span>
+                                    <span id="planeHpText">100%</span>
+                                </div>
+                                <div class="w-20 sm:w-28 h-2 bg-slate-800 rounded-full overflow-hidden">
+                                    <div id="planeHpBar" class="h-full bg-gradient-to-r from-emerald-400 to-cyan-400 w-full transition-all"></div>
+                                </div>
+                            </div>
+                            <button id="planeSoundBtn" onclick="togglePlaneSound()" title="Ovozni yoqish/o'chirish" class="px-3 py-2.5 rounded-xl bg-slate-950/85 hover:bg-sky-500 text-cyan-300 hover:text-white border border-sky-400/40 text-xs font-bold transition-all cursor-pointer">
+                                <i class="fa-solid fa-volume-high"></i>
+                            </button>
+                            <button onclick="togglePlaneFullscreen()" title="To'liq ekran" class="px-3 py-2.5 rounded-xl bg-slate-950/85 hover:bg-sky-500 text-white border border-sky-400/40 text-xs font-bold transition-all cursor-pointer">
+                                <i class="fa-solid fa-expand"></i>
+                            </button>
+                            <button onclick="closeActionModal()" title="Chiqish" class="px-3 py-2.5 rounded-xl bg-red-600/90 hover:bg-red-500 text-white text-xs font-bold transition-all cursor-pointer">
+                                <i class="fa-solid fa-door-open"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Center Crosshair Reticle -->
+                    <div class="absolute inset-0 flex items-center justify-center pointer-events-none">
+                        <div class="relative w-16 h-16 flex items-center justify-center">
+                            <div class="w-12 h-12 rounded-full border-2 border-emerald-400/80 shadow-[0_0_12px_rgba(52,211,153,0.7)]"></div>
+                            <div class="w-2 h-2 rounded-full bg-red-500"></div>
+                            <div class="absolute -left-2.5 w-3.5 h-0.5 bg-emerald-400"></div>
+                            <div class="absolute -right-2.5 w-3.5 h-0.5 bg-emerald-400"></div>
+                            <div class="absolute -top-2.5 h-3.5 w-0.5 bg-emerald-400"></div>
+                            <div class="absolute -bottom-2.5 h-3.5 w-0.5 bg-emerald-400"></div>
+                        </div>
+                    </div>
+
+                    <!-- Bottom Controls (Desktop Hint + Touch Flight Controls) -->
+                    <div class="absolute bottom-3 left-3 right-3 flex items-end justify-between pointer-events-none">
+                        <!-- Touch Flight Directional Pad -->
+                        <div class="grid grid-cols-3 gap-1.5 w-36 pointer-events-auto opacity-90 hover:opacity-100">
+                            <div></div>
+                            <button onmousedown="planeCtrl.up=true" onmouseup="planeCtrl.up=false" onmouseleave="planeCtrl.up=false" ontouchstart="event.preventDefault();planeCtrl.up=true" ontouchend="planeCtrl.up=false" class="p-2.5 rounded-xl bg-slate-950/85 active:bg-sky-500 text-white border border-sky-400/40 flex items-center justify-center"><i class="fa-solid fa-chevron-up"></i></button>
+                            <div></div>
+                            <button onmousedown="planeCtrl.left=true" onmouseup="planeCtrl.left=false" onmouseleave="planeCtrl.left=false" ontouchstart="event.preventDefault();planeCtrl.left=true" ontouchend="planeCtrl.left=false" class="p-2.5 rounded-xl bg-slate-950/85 active:bg-sky-500 text-white border border-sky-400/40 flex items-center justify-center"><i class="fa-solid fa-chevron-left"></i></button>
+                            <button onmousedown="planeCtrl.down=true" onmouseup="planeCtrl.down=false" onmouseleave="planeCtrl.down=false" ontouchstart="event.preventDefault();planeCtrl.down=true" ontouchend="planeCtrl.down=false" class="p-2.5 rounded-xl bg-slate-950/85 active:bg-sky-500 text-white border border-sky-400/40 flex items-center justify-center"><i class="fa-solid fa-chevron-down"></i></button>
+                            <button onmousedown="planeCtrl.right=true" onmouseup="planeCtrl.right=false" onmouseleave="planeCtrl.right=false" ontouchstart="event.preventDefault();planeCtrl.right=true" ontouchend="planeCtrl.right=false" class="p-2.5 rounded-xl bg-slate-950/85 active:bg-sky-500 text-white border border-sky-400/40 flex items-center justify-center"><i class="fa-solid fa-chevron-right"></i></button>
+                        </div>
+
+                        <!-- Boost & Fire Action Buttons -->
+                        <div class="flex items-center gap-2.5 pointer-events-auto">
+                            <button onmousedown="planeCtrl.boost=true" onmouseup="planeCtrl.boost=false" onmouseleave="planeCtrl.boost=false" ontouchstart="event.preventDefault();planeCtrl.boost=true" ontouchend="planeCtrl.boost=false" class="px-4 py-3.5 rounded-2xl bg-amber-500/95 active:bg-amber-400 text-slate-950 font-extrabold text-xs sm:text-sm shadow-lg flex items-center gap-1.5 cursor-pointer">
+                                <i class="fa-solid fa-bolt"></i> TEZLIK
+                            </button>
+                            <button onmousedown="planeCtrl.fire=true" onmouseup="planeCtrl.fire=false" onmouseleave="planeCtrl.fire=false" ontouchstart="event.preventDefault();planeCtrl.fire=true" ontouchend="planeCtrl.fire=false" class="px-5 py-3.5 rounded-2xl bg-gradient-to-r from-red-600 to-orange-500 active:scale-95 text-white font-extrabold text-xs sm:text-sm shadow-lg shadow-red-600/40 flex items-center gap-2 cursor-pointer">
+                                <i class="fa-solid fa-crosshairs"></i> OTISH (SPACE)
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Game Over Overlay -->
+                    <div id="planeGameOver" class="hidden absolute inset-0 bg-slate-950/85 backdrop-blur-md flex flex-col items-center justify-center p-6 text-center z-20">
+                        <div class="w-16 h-16 rounded-2xl bg-red-500/20 text-red-400 border border-red-500/40 flex items-center justify-center text-3xl mb-3">
+                            <i class="fa-solid fa-plane-slash"></i>
+                        </div>
+                        <h3 class="font-gaming text-2xl sm:text-3xl font-black text-white">SAMOLYOT URIB TUSHIRILDI!</h3>
+                        <p class="text-slate-300 text-sm mt-2">To'plagan ochko: <strong id="planeFinalScore" class="text-amber-400 text-lg">0</strong> • Urib tushirildi: <strong id="planeFinalKills" class="text-cyan-400 text-lg">0</strong></p>
+                        <div class="flex items-center gap-3 mt-5">
+                            <button onclick="initAirplaneGame()" class="px-6 py-3 rounded-xl bg-gradient-to-r from-sky-500 to-cyan-400 text-slate-950 font-bold text-sm shadow-lg cursor-pointer">
+                                <i class="fa-solid fa-rotate-right mr-1"></i> Qayta uchish
+                            </button>
+                            <button onclick="closeActionModal()" class="px-5 py-3 rounded-xl bg-slate-800 text-white font-semibold text-sm cursor-pointer">
+                                Portalga qaytish
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `;
+
+            openActionModal('3D HAVO JANGI', 'Samolyot Jangi 3D — Kunduzgi Osmon', html, true);
+
+            const host = document.getElementById('airplaneCanvasHost');
+            const hudCanvas = document.getElementById('airplaneHudCanvas');
+            if (!host || !hudCanvas || typeof THREE === 'undefined') return;
+            const hudCtx = hudCanvas.getContext('2d');
+
+            // Optional Web Audio Sound Synthesizer
+            let soundEnabled = true;
+            let audioCtx = null;
+            function playTone(freq, type, duration, vol = 0.08) {
+                if (!soundEnabled) return;
+                try {
+                    if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+                    if (audioCtx.state === 'suspended') audioCtx.resume();
+                    const osc = audioCtx.createOscillator();
+                    const gain = audioCtx.createGain();
+                    osc.type = type;
+                    osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+                    osc.frequency.exponentialRampToValueAtTime(Math.max(40, freq * 0.25), audioCtx.currentTime + duration);
+                    gain.gain.setValueAtTime(vol, audioCtx.currentTime);
+                    gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + duration);
+                    osc.connect(gain);
+                    gain.connect(audioCtx.destination);
+                    osc.start();
+                    osc.stop(audioCtx.currentTime + duration);
+                } catch (err) {}
+            }
+
+            window.togglePlaneSound = function() {
+                soundEnabled = !soundEnabled;
+                const btn = document.getElementById('planeSoundBtn');
+                if (btn) {
+                    btn.innerHTML = soundEnabled
+                        ? '<i class="fa-solid fa-volume-high"></i>'
+                        : '<i class="fa-solid fa-volume-xmark text-slate-400"></i>';
+                }
+            };
+
+            // Fullscreen helper
+            window.togglePlaneFullscreen = function() {
+                const wrap = document.getElementById('airplaneGameWrapper');
+                if (!wrap) return;
+                if (!document.fullscreenElement) {
+                    wrap.requestFullscreen().catch(() => {});
+                } else {
+                    document.exitFullscreen().catch(() => {});
+                }
+            };
+
+            // 1. Setup Bright Daytime Sky Scene, Camera & Renderer
+            const scene = new THREE.Scene();
+            scene.background = new THREE.Color(0x5eb5ff);
+            scene.fog = new THREE.FogExp2(0x9bd4ff, 0.00042);
+
+            const camera = new THREE.PerspectiveCamera(62, host.clientWidth / host.clientHeight, 0.5, 4000);
+            const renderer = new THREE.WebGLRenderer({ antialias: true });
+            renderer.setSize(host.clientWidth, host.clientHeight);
+            renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+            host.innerHTML = '';
+            host.appendChild(renderer.domElement);
+
+            function syncHudSize() {
+                hudCanvas.width = host.clientWidth;
+                hudCanvas.height = host.clientHeight;
+            }
+            syncHudSize();
+
+            // 2. Daytime Sunlight & Sky Hemisphere Lighting
+            const hemiLight = new THREE.HemisphereLight(0xffffff, 0x3b7a57, 1.1);
+            hemiLight.position.set(0, 500, 0);
+            scene.add(hemiLight);
+
+            const sunLight = new THREE.DirectionalLight(0xfff5d6, 1.4);
+            sunLight.position.set(400, 800, 300);
+            scene.add(sunLight);
+
+            // Glowing Sun Sphere in the Daytime Sky
+            const sunMesh = new THREE.Mesh(
+                new THREE.SphereGeometry(65, 24, 24),
+                new THREE.MeshBasicMaterial({ color: 0xfff3a1 })
+            );
+            sunMesh.position.set(650, 950, -1400);
+            scene.add(sunMesh);
+
+            // 3. Green Islands & Ocean Far Below
+            const ocean = new THREE.Mesh(
+                new THREE.PlaneGeometry(10000, 10000),
+                new THREE.MeshLambertMaterial({ color: 0x1d70b8 })
+            );
+            ocean.rotation.x = -Math.PI / 2;
+            ocean.position.y = -320;
+            scene.add(ocean);
+
+            const islandMat = new THREE.MeshLambertMaterial({ color: 0x2e8b57 });
+            for (let i = 0; i < 20; i++) {
+                const radius = 140 + Math.random() * 260;
+                const island = new THREE.Mesh(new THREE.CylinderGeometry(radius * 0.85, radius, 18, 16), islandMat);
+                island.position.set((Math.random() - 0.5) * 5000, -312, (Math.random() - 0.5) * 5000);
+                scene.add(island);
+            }
+
+            // 4. Fluffy 3D White Daytime Clouds
+            const clouds = [];
+            const cloudMat = new THREE.MeshLambertMaterial({ color: 0xffffff, transparent: true, opacity: 0.9 });
+            function createCloud(x, y, z) {
+                const cloudGroup = new THREE.Group();
+                const puffs = 4 + Math.floor(Math.random() * 3);
+                for (let p = 0; p < puffs; p++) {
+                    const puffSize = 15 + Math.random() * 16;
+                    const puff = new THREE.Mesh(new THREE.SphereGeometry(puffSize, 10, 10), cloudMat);
+                    puff.position.set((p - puffs / 2) * 18, (Math.random() - 0.5) * 8, (Math.random() - 0.5) * 15);
+                    puff.scale.set(1.3, 0.75, 1.1);
+                    cloudGroup.add(puff);
+                }
+                cloudGroup.position.set(x, y, z);
+                scene.add(cloudGroup);
+                clouds.push(cloudGroup);
+            }
+            for (let c = 0; c < 42; c++) {
+                createCloud(
+                    (Math.random() - 0.5) * 2800,
+                    -60 + Math.random() * 420,
+                    (Math.random() - 0.5) * 2800
+                );
+            }
+
+            // 5. Helper to Build High-Contrast 3D Fighter Jet Mesh
+            function buildJetMesh(bodyColor, wingColor, isEnemy = false) {
+                const jet = new THREE.Group();
+                const scaleFactor = isEnemy ? 1.55 : 1.0; // Make enemy planes larger & unmistakable
+
+                // Fuselage
+                const fuselage = new THREE.Mesh(
+                    new THREE.ConeGeometry(1.5, 11.5, 12),
+                    new THREE.MeshPhongMaterial({ color: bodyColor, shininess: 95 })
+                );
+                fuselage.rotation.x = Math.PI / 2;
+                jet.add(fuselage);
+
+                // Cockpit Canopy
+                const canopy = new THREE.Mesh(
+                    new THREE.SphereGeometry(0.95, 12, 12),
+                    new THREE.MeshPhongMaterial({ color: isEnemy ? 0xffea00 : 0x00f2fe, shininess: 140 })
+                );
+                canopy.scale.set(0.85, 0.65, 2.2);
+                canopy.position.set(0, 0.78, 1.2);
+                jet.add(canopy);
+
+                // Swept Main Wings
+                const wingGeo = new THREE.BoxGeometry(14.5, 0.28, 3.2);
+                const wingMat = new THREE.MeshPhongMaterial({ color: wingColor, shininess: 80 });
+                const wings = new THREE.Mesh(wingGeo, wingMat);
+                wings.position.set(0, 0, -0.4);
+                jet.add(wings);
+
+                // Twin Tail Stabilizers
+                const tailMat = new THREE.MeshPhongMaterial({ color: wingColor });
+                const leftTail = new THREE.Mesh(new THREE.BoxGeometry(0.25, 2.6, 1.9), tailMat);
+                leftTail.position.set(-1.35, 1.15, -4.2);
+                leftTail.rotation.z = 0.25;
+                jet.add(leftTail);
+
+                const rightTail = new THREE.Mesh(new THREE.BoxGeometry(0.25, 2.6, 1.9), tailMat);
+                rightTail.position.set(1.35, 1.15, -4.2);
+                rightTail.rotation.z = -0.25;
+                jet.add(rightTail);
+
+                // Bright Glowing Wingtip Beacons & Afterburner for Enemy Visibility
+                if (isEnemy) {
+                    const beaconMat = new THREE.MeshBasicMaterial({ color: 0xffd000 });
+                    const leftTip = new THREE.Mesh(new THREE.SphereGeometry(0.65, 8, 8), beaconMat);
+                    leftTip.position.set(-7.3, 0, -0.4);
+                    jet.add(leftTip);
+
+                    const rightTip = new THREE.Mesh(new THREE.SphereGeometry(0.65, 8, 8), beaconMat);
+                    rightTip.position.set(7.3, 0, -0.4);
+                    jet.add(rightTip);
+                }
+
+                // Afterburner Engine Glow
+                const burner = new THREE.Mesh(
+                    new THREE.SphereGeometry(isEnemy ? 1.15 : 0.75, 10, 10),
+                    new THREE.MeshBasicMaterial({ color: isEnemy ? 0xff7700 : 0x38bdf8 })
+                );
+                burner.position.set(0, 0, -5.8);
+                jet.add(burner);
+
+                jet.scale.set(scaleFactor, scaleFactor, scaleFactor);
+                return jet;
+            }
+
+            // Player Fighter Jet (Silver-Blue Ace)
+            const playerJet = buildJetMesh(0xf8fafc, 0x0284c7, false);
+            playerJet.position.set(0, 80, 0);
+            scene.add(playerJet);
+
+            // Game State & Controls
+            window.planeCtrl = { up: false, down: false, left: false, right: false, fire: false, boost: false };
+            let yaw = 0, pitch = 0, roll = 0;
+            let score = 0, kills = 0, wave = 1, hp = 100;
+            let lastFireTime = 0;
+            let isGameOver = false;
+
+            const bullets = [];
+            const enemies = [];
+            const explosions = [];
+            const smokeTrails = [];
+
+            // Spawn enemy directly inside forward combat cone so player sees them immediately!
+            function spawnEnemy(initialIndex = -1) {
+                const enemyMesh = buildJetMesh(0xdc2626, 0x7f1d1d, true);
+                const forwardDir = new THREE.Vector3(0, 0, 1).applyQuaternion(playerJet.quaternion);
+                const rightDir = new THREE.Vector3(1, 0, 0).applyQuaternion(playerJet.quaternion);
+
+                const dist = initialIndex >= 0 ? (150 + initialIndex * 45) : (180 + Math.random() * 170);
+                const spreadX = initialIndex >= 0
+                    ? ((initialIndex - 2) * 55)
+                    : ((Math.random() - 0.5) * 220);
+                const spreadY = (Math.random() - 0.5) * 70;
+
+                const spawnPos = playerJet.position.clone()
+                    .addScaledVector(forwardDir, dist)
+                    .addScaledVector(rightDir, spreadX);
+                spawnPos.y = Math.max(-140, Math.min(340, playerJet.position.y + spreadY));
+
+                enemyMesh.position.copy(spawnPos);
+                scene.add(enemyMesh);
+                enemies.push({
+                    mesh: enemyMesh,
+                    speed: 1.45 + Math.random() * 0.45 + (wave * 0.08),
+                    orbitPhase: Math.random() * Math.PI * 2,
+                    trailTick: 0
+                });
+            }
+
+            for (let e = 0; e < 5; e++) spawnEnemy(e);
+
+            function fireBullet() {
+                const now = performance.now();
+                if (now - lastFireTime < 130) return;
+                lastFireTime = now;
+                playTone(620, 'sawtooth', 0.08, 0.05);
+
+                [-2.3, 2.3].forEach(wingOffset => {
+                    const bMesh = new THREE.Mesh(
+                        new THREE.SphereGeometry(0.55, 8, 8),
+                        new THREE.MeshBasicMaterial({ color: 0xffea00 })
+                    );
+                    const offsetVec = new THREE.Vector3(wingOffset, -0.1, 4.5).applyQuaternion(playerJet.quaternion);
+                    bMesh.position.copy(playerJet.position).add(offsetVec);
+
+                    const dir = new THREE.Vector3(0, 0, 1).applyQuaternion(playerJet.quaternion).normalize();
+                    scene.add(bMesh);
+                    bullets.push({ mesh: bMesh, dir, life: 105 });
+                });
+            }
+
+            function spawnExplosion(pos) {
+                playTone(140, 'square', 0.35, 0.14);
+                for (let p = 0; p < 20; p++) {
+                    const part = new THREE.Mesh(
+                        new THREE.SphereGeometry(1.8 + Math.random() * 2.2, 8, 8),
+                        new THREE.MeshBasicMaterial({ color: Math.random() > 0.4 ? 0xff5500 : 0xffd000 })
+                    );
+                    part.position.copy(pos);
+                    const vel = new THREE.Vector3(
+                        (Math.random() - 0.5) * 4.2,
+                        (Math.random() - 0.5) * 4.2,
+                        (Math.random() - 0.5) * 4.2
+                    );
+                    scene.add(part);
+                    explosions.push({ mesh: part, vel, life: 36 });
+                }
+            }
+
+            // Keyboard Listeners
+            const onKeyDown = (e) => {
+                if (e.code === 'ArrowUp' || e.code === 'KeyW') { e.preventDefault(); planeCtrl.up = true; }
+                if (e.code === 'ArrowDown' || e.code === 'KeyS') { e.preventDefault(); planeCtrl.down = true; }
+                if (e.code === 'ArrowLeft' || e.code === 'KeyA') { e.preventDefault(); planeCtrl.left = true; }
+                if (e.code === 'ArrowRight' || e.code === 'KeyD') { e.preventDefault(); planeCtrl.right = true; }
+                if (e.code === 'Space') { e.preventDefault(); planeCtrl.fire = true; }
+                if (e.code === 'ShiftLeft' || e.code === 'ShiftRight') { planeCtrl.boost = true; }
+            };
+            const onKeyUp = (e) => {
+                if (e.code === 'ArrowUp' || e.code === 'KeyW') planeCtrl.up = false;
+                if (e.code === 'ArrowDown' || e.code === 'KeyS') planeCtrl.down = false;
+                if (e.code === 'ArrowLeft' || e.code === 'KeyA') planeCtrl.left = false;
+                if (e.code === 'ArrowRight' || e.code === 'KeyD') planeCtrl.right = false;
+                if (e.code === 'Space') planeCtrl.fire = false;
+                if (e.code === 'ShiftLeft' || e.code === 'ShiftRight') planeCtrl.boost = false;
+            };
+            window.addEventListener('keydown', onKeyDown);
+            window.addEventListener('keyup', onKeyUp);
+
+            const onResize = () => {
+                if (!host || !renderer) return;
+                camera.aspect = host.clientWidth / host.clientHeight;
+                camera.updateProjectionMatrix();
+                renderer.setSize(host.clientWidth, host.clientHeight);
+                syncHudSize();
+            };
+            window.addEventListener('resize', onResize);
+
+            // Render 2D Tactical HUD (Enemy Target Boxes, Off-screen Edge Arrows & Circular Radar)
+            function drawTacticalHud() {
+                const w = hudCanvas.width;
+                const h = hudCanvas.height;
+                hudCtx.clearRect(0, 0, w, h);
+
+                const playerForward = new THREE.Vector3(0, 0, 1).applyQuaternion(playerJet.quaternion);
+                const playerRight = new THREE.Vector3(1, 0, 0).applyQuaternion(playerJet.quaternion);
+
+                // 1. Draw Target Lock Boxes & Off-Screen Edge Arrows for every Enemy
+                enemies.forEach((en) => {
+                    const toEnemy = en.mesh.position.clone().sub(playerJet.position);
+                    const distMeters = Math.round(toEnemy.length());
+                    const isAhead = playerForward.dot(toEnemy) > 0;
+
+                    const proj = en.mesh.position.clone().project(camera);
+                    let sx = (proj.x * 0.5 + 0.5) * w;
+                    let sy = (-proj.y * 0.5 + 0.5) * h;
+
+                    const margin = 36;
+                    const onScreen = isAhead && sx >= margin && sx <= w - margin && sy >= margin && sy <= h - margin;
+
+                    if (onScreen) {
+                        // Draw Bright Red/Amber Target Lock Diamond/Brackets around Enemy
+                        const boxSize = Math.max(18, Math.min(44, 5200 / Math.max(40, distMeters)));
+                        hudCtx.strokeStyle = '#ff2a2a';
+                        hudCtx.lineWidth = 2.5;
+                        hudCtx.strokeRect(sx - boxSize / 2, sy - boxSize / 2, boxSize, boxSize);
+
+                        // Inner corner accent & distance label
+                        hudCtx.fillStyle = 'rgba(15, 23, 42, 0.78)';
+                        hudCtx.fillRect(sx - 34, sy - boxSize / 2 - 20, 68, 16);
+                        hudCtx.fillStyle = '#ffeb3b';
+                        hudCtx.font = 'bold 11px Orbitron, sans-serif';
+                        hudCtx.textAlign = 'center';
+                        hudCtx.fillText(`DUSHMAN ${distMeters}m`, sx, sy - boxSize / 2 - 8);
+                    } else {
+                        // Project direction onto screen edge so player knows exactly where to turn
+                        if (!isAhead) {
+                            sx = w - sx;
+                            sy = h - sy;
+                        }
+                        const cx = w / 2;
+                        const cy = h / 2;
+                        const angle = Math.atan2(sy - cy, sx - cx);
+                        const edgeX = Math.max(margin, Math.min(w - margin, cx + Math.cos(angle) * (cx - margin)));
+                        const edgeY = Math.max(margin + 32, Math.min(h - margin - 24, cy + Math.sin(angle) * (cy - margin)));
+
+                        hudCtx.save();
+                        hudCtx.translate(edgeX, edgeY);
+                        hudCtx.rotate(angle);
+
+                        // Red directional arrow triangle
+                        hudCtx.fillStyle = '#ff2a2a';
+                        hudCtx.strokeStyle = '#ffffff';
+                        hudCtx.lineWidth = 1.5;
+                        hudCtx.beginPath();
+                        hudCtx.moveTo(14, 0);
+                        hudCtx.lineTo(-10, -9);
+                        hudCtx.lineTo(-6, 0);
+                        hudCtx.lineTo(-10, 9);
+                        hudCtx.closePath();
+                        hudCtx.fill();
+                        hudCtx.stroke();
+                        hudCtx.restore();
+
+                        // Distance text next to arrow
+                        hudCtx.fillStyle = '#ffeb3b';
+                        hudCtx.font = 'bold 10px sans-serif';
+                        hudCtx.textAlign = 'center';
+                        hudCtx.fillText(`${distMeters}m`, edgeX, edgeY + 20);
+                    }
+                });
+
+                // 2. Draw Circular Radar Minimap (Bottom-Center / Right-Top safe spot)
+                const radarRadius = 46;
+                const radarX = w - radarRadius - 18;
+                const radarY = radarRadius + 66;
+
+                hudCtx.save();
+                hudCtx.beginPath();
+                hudCtx.arc(radarX, radarY, radarRadius, 0, Math.PI * 2);
+                hudCtx.fillStyle = 'rgba(7, 15, 32, 0.78)';
+                hudCtx.fill();
+                hudCtx.lineWidth = 2;
+                hudCtx.strokeStyle = 'rgba(56, 189, 248, 0.75)';
+                hudCtx.stroke();
+
+                // Radar cross-lines
+                hudCtx.strokeStyle = 'rgba(56, 189, 248, 0.25)';
+                hudCtx.lineWidth = 1;
+                hudCtx.beginPath();
+                hudCtx.moveTo(radarX - radarRadius, radarY);
+                hudCtx.lineTo(radarX + radarRadius, radarY);
+                hudCtx.moveTo(radarX, radarY - radarRadius);
+                hudCtx.lineTo(radarX, radarY + radarRadius);
+                hudCtx.stroke();
+
+                // Player triangle in center of radar
+                hudCtx.fillStyle = '#38bdf8';
+                hudCtx.beginPath();
+                hudCtx.moveTo(radarX, radarY - 6);
+                hudCtx.lineTo(radarX - 5, radarY + 5);
+                hudCtx.lineTo(radarX + 5, radarY + 5);
+                hudCtx.closePath();
+                hudCtx.fill();
+
+                // Enemy red blips relative to player's heading
+                const radarRange = 650;
+                enemies.forEach((en) => {
+                    const rel = en.mesh.position.clone().sub(playerJet.position);
+                    const forwardDist = rel.dot(playerForward);
+                    const rightDist = rel.dot(playerRight);
+
+                    let rx = (rightDist / radarRange) * (radarRadius - 6);
+                    let ry = (-forwardDist / radarRange) * (radarRadius - 6);
+                    const mag = Math.hypot(rx, ry);
+                    if (mag > radarRadius - 6) {
+                        rx = (rx / mag) * (radarRadius - 6);
+                        ry = (ry / mag) * (radarRadius - 6);
+                    }
+
+                    hudCtx.fillStyle = '#ff2a2a';
+                    hudCtx.beginPath();
+                    hudCtx.arc(radarX + rx, radarY + ry, 4, 0, Math.PI * 2);
+                    hudCtx.fill();
+                });
+
+                hudCtx.fillStyle = '#bae6fd';
+                hudCtx.font = 'bold 9px Orbitron, sans-serif';
+                hudCtx.textAlign = 'center';
+                hudCtx.fillText('RADAR', radarX, radarY + radarRadius + 12);
+                hudCtx.restore();
+            }
+
+            // Animation Loop
+            let animId = null;
+            function animateFlight() {
+                animId = requestAnimationFrame(animateFlight);
+                if (isGameOver) return;
+
+                // Steering & Banking Physics
+                const turnRate = 0.03;
+                const pitchRate = 0.025;
+                if (planeCtrl.left) { yaw += turnRate; roll = THREE.MathUtils.lerp(roll, -0.78, 0.12); }
+                else if (planeCtrl.right) { yaw -= turnRate; roll = THREE.MathUtils.lerp(roll, 0.78, 0.12); }
+                else { roll = THREE.MathUtils.lerp(roll, 0, 0.1); }
+
+                if (planeCtrl.up) { pitch = Math.max(-0.68, pitch - pitchRate); }
+                else if (planeCtrl.down) { pitch = Math.min(0.68, pitch + pitchRate); }
+                else { pitch = THREE.MathUtils.lerp(pitch, 0, 0.06); }
+
+                const euler = new THREE.Euler(pitch, yaw, roll, 'YXZ');
+                playerJet.quaternion.setFromEuler(euler);
+
+                const currentSpeed = planeCtrl.boost ? 3.8 : 2.35;
+                const forward = new THREE.Vector3(0, 0, 1).applyQuaternion(playerJet.quaternion);
+                playerJet.position.addScaledVector(forward, currentSpeed);
+
+                // Keep player above ocean floor
+                if (playerJet.position.y < -260) {
+                    playerJet.position.y = -260;
+                    pitch = Math.min(0, pitch);
+                }
+
+                // Third-Person Chase Camera
+                const camOffset = new THREE.Vector3(0, 4.8, -19).applyQuaternion(playerJet.quaternion);
+                const desiredCamPos = playerJet.position.clone().add(camOffset);
+                camera.position.lerp(desiredCamPos, 0.2);
+                const lookTarget = playerJet.position.clone().addScaledVector(forward, 32);
+                camera.lookAt(lookTarget);
+
+                // Fire Machine Guns
+                if (planeCtrl.fire) fireBullet();
+
+                // Update Bullets
+                for (let i = bullets.length - 1; i >= 0; i--) {
+                    const b = bullets[i];
+                    b.mesh.position.addScaledVector(b.dir, 10.5);
+                    b.life--;
+                    if (b.life <= 0) {
+                        scene.remove(b.mesh);
+                        bullets.splice(i, 1);
+                    }
+                }
+
+                // Update Enemy Fighter Jets (Active Dogfight Circling + Smoke Trails)
+                for (let i = enemies.length - 1; i >= 0; i--) {
+                    const en = enemies[i];
+                    en.orbitPhase += 0.025;
+
+                    // Target a tactical combat point slightly in front/side of player so enemies stay visible
+                    const combatOffset = new THREE.Vector3(
+                        Math.cos(en.orbitPhase) * 95,
+                        Math.sin(en.orbitPhase * 1.3) * 28,
+                        75 + Math.sin(en.orbitPhase) * 65
+                    ).applyQuaternion(playerJet.quaternion);
+                    const tacticalTarget = playerJet.position.clone().add(combatOffset);
+
+                    const toTarget = tacticalTarget.sub(en.mesh.position);
+                    const distToPlayer = playerJet.position.distanceTo(en.mesh.position);
+
+                    // If an enemy ever gets too far behind/away (> 520m), pull it back into player's forward airspace
+                    if (distToPlayer > 520) {
+                        const respawnPos = playerJet.position.clone()
+                            .addScaledVector(forward, 260)
+                            .add(new THREE.Vector3((Math.random() - 0.5) * 140, (Math.random() - 0.5) * 50, (Math.random() - 0.5) * 140));
+                        en.mesh.position.copy(respawnPos);
+                    }
+
+                    const targetQuat = new THREE.Quaternion().setFromUnitVectors(
+                        new THREE.Vector3(0, 0, 1),
+                        toTarget.normalize()
+                    );
+                    en.mesh.quaternion.slerp(targetQuat, 0.032);
+                    const enForward = new THREE.Vector3(0, 0, 1).applyQuaternion(en.mesh.quaternion);
+                    en.mesh.position.addScaledVector(enForward, en.speed);
+
+                    // Leave visible white-orange exhaust smoke trail behind enemy
+                    en.trailTick++;
+                    if (en.trailTick % 3 === 0) {
+                        const trail = new THREE.Mesh(
+                            new THREE.SphereGeometry(0.95, 6, 6),
+                            new THREE.MeshBasicMaterial({ color: 0xffedd5, transparent: true, opacity: 0.7 })
+                        );
+                        trail.position.copy(en.mesh.position).addScaledVector(enForward, -8);
+                        scene.add(trail);
+                        smokeTrails.push({ mesh: trail, life: 26 });
+                    }
+
+                    // Check Bullet Hits on Enemy (generous hit radius for fun dogfighting)
+                    let destroyed = false;
+                    for (let j = bullets.length - 1; j >= 0; j--) {
+                        if (bullets[j].mesh.position.distanceTo(en.mesh.position) < 13.5) {
+                            scene.remove(bullets[j].mesh);
+                            bullets.splice(j, 1);
+                            destroyed = true;
+                            break;
+                        }
+                    }
+
+                    if (destroyed) {
+                        spawnExplosion(en.mesh.position);
+                        scene.remove(en.mesh);
+                        enemies.splice(i, 1);
+                        kills++;
+                        score += 150;
+                        if (kills % 5 === 0) {
+                            wave++;
+                            document.getElementById('planeWave').textContent = wave;
+                        }
+                        document.getElementById('planeScore').textContent = score;
+                        document.getElementById('planeKills').textContent = kills;
+                        spawnEnemy();
+                        continue;
+                    }
+
+                    // Check Mid-air Collision with Player
+                    if (distToPlayer < 11) {
+                        spawnExplosion(en.mesh.position);
+                        scene.remove(en.mesh);
+                        enemies.splice(i, 1);
+                        spawnEnemy();
+                        hp = Math.max(0, hp - 25);
+                        document.getElementById('planeHpBar').style.width = hp + '%';
+                        document.getElementById('planeHpText').textContent = hp + '%';
+                        if (hp <= 0) {
+                            isGameOver = true;
+                            document.getElementById('planeFinalScore').textContent = score;
+                            document.getElementById('planeFinalKills').textContent = kills;
+                            document.getElementById('planeGameOver').classList.remove('hidden');
+                        }
+                    }
+                }
+
+                // Update Smoke Trails
+                for (let i = smokeTrails.length - 1; i >= 0; i--) {
+                    const st = smokeTrails[i];
+                    st.life--;
+                    st.mesh.scale.multiplyScalar(1.03);
+                    st.mesh.material.opacity = st.life / 35;
+                    if (st.life <= 0) {
+                        scene.remove(st.mesh);
+                        smokeTrails.splice(i, 1);
+                    }
+                }
+
+                // Update Explosions
+                for (let i = explosions.length - 1; i >= 0; i--) {
+                    const ex = explosions[i];
+                    ex.mesh.position.add(ex.vel);
+                    ex.mesh.scale.multiplyScalar(0.94);
+                    ex.life--;
+                    if (ex.life <= 0) {
+                        scene.remove(ex.mesh);
+                        explosions.splice(i, 1);
+                    }
+                }
+
+                // Recycle distant clouds around player so sky is endless
+                clouds.forEach(cl => {
+                    if (cl.position.distanceTo(playerJet.position) > 1800) {
+                        cl.position.set(
+                            playerJet.position.x + (Math.random() - 0.5) * 2400,
+                            -50 + Math.random() * 400,
+                            playerJet.position.z + (Math.random() - 0.5) * 2400
+                        );
+                    }
+                });
+
+                // Update HUD Telemetry
+                const altEl = document.getElementById('planeAlt');
+                const spdEl = document.getElementById('planeSpeed');
+                if (altEl) altEl.textContent = Math.max(50, Math.round((playerJet.position.y + 320) * 3));
+                if (spdEl) spdEl.textContent = planeCtrl.boost ? '980' : '640';
+
+                renderer.render(scene, camera);
+                drawTacticalHud();
+            }
+            animateFlight();
+
+            // Register Cleanup when closing modal or switching games
+            activeGameCleanup = () => {
+                if (animId) cancelAnimationFrame(animId);
+                window.removeEventListener('keydown', onKeyDown);
+                window.removeEventListener('keyup', onKeyUp);
+                window.removeEventListener('resize', onResize);
+                if (audioCtx) audioCtx.close().catch(() => {});
+                renderer.dispose();
+            };
+        }
+
+        // --- MINI-GAME A: NEON SNAKE (ILONCHA) ---
+        function initSnakeGame() {
+            const html = `
+                <div class="flex flex-col items-center space-y-4">
+                    <div class="w-full flex items-center justify-between bg-slate-900 px-4 py-2.5 rounded-xl border border-slate-800">
+                        <span class="text-sm font-semibold text-slate-300">Ochko: <strong id="snakeScore" class="text-cyan-400 text-lg">0</strong></span>
+                        <span class="text-xs text-slate-400 hidden sm:inline">Boshqarish: Klaviatura strelkalari yoki pastdagi tugmalar</span>
+                        <button onclick="initSnakeGame()" class="px-3 py-1 rounded-lg bg-slate-800 hover:bg-cyan-500/20 text-cyan-300 text-xs font-bold cursor-pointer">
+                            <i class="fa-solid fa-rotate-right"></i> Qayta
+                        </button>
+                    </div>
+
+                    <div class="relative rounded-2xl overflow-hidden border-2 border-cyan-500/40 shadow-lg shadow-cyan-500/10 bg-slate-950">
+                        <canvas id="snakeCanvas" width="360" height="360" class="block max-w-full"></canvas>
+                        <div id="snakeGameOver" class="hidden absolute inset-0 bg-slate-950/90 flex flex-col items-center justify-center p-4 text-center">
+                            <h4 class="font-gaming text-2xl font-black text-pink-500">O'YIN TUGADI!</h4>
+                            <p class="text-slate-300 text-sm mt-1">Sizning natijangiz: <span id="snakeFinalScore" class="text-cyan-400 font-bold">0</span></p>
+                            <button onclick="initSnakeGame()" class="mt-4 px-5 py-2.5 rounded-xl bg-cyan-500 text-slate-950 font-bold text-sm cursor-pointer">Yana o'ynash</button>
+                        </div>
+                    </div>
+
+                    <!-- Touch Controls for Mobile & Mouse -->
+                    <div class="grid grid-cols-3 gap-2 w-44 pt-1">
+                        <div></div>
+                        <button onclick="setSnakeDir(0, -1)" class="p-3 rounded-xl bg-slate-800 hover:bg-cyan-500/30 text-white active:scale-95 flex items-center justify-center cursor-pointer"><i class="fa-solid fa-arrow-up"></i></button>
+                        <div></div>
+                        <button onclick="setSnakeDir(-1, 0)" class="p-3 rounded-xl bg-slate-800 hover:bg-cyan-500/30 text-white active:scale-95 flex items-center justify-center cursor-pointer"><i class="fa-solid fa-arrow-left"></i></button>
+                        <button onclick="setSnakeDir(0, 1)" class="p-3 rounded-xl bg-slate-800 hover:bg-cyan-500/30 text-white active:scale-95 flex items-center justify-center cursor-pointer"><i class="fa-solid fa-arrow-down"></i></button>
+                        <button onclick="setSnakeDir(1, 0)" class="p-3 rounded-xl bg-slate-800 hover:bg-cyan-500/30 text-white active:scale-95 flex items-center justify-center cursor-pointer"><i class="fa-solid fa-arrow-right"></i></button>
+                    </div>
+                </div>
+            `;
+            openActionModal('MINI-O\'YIN', 'Neon Iloncha (Sardor Edition)', html);
+
+            const canvas = document.getElementById('snakeCanvas');
+            const ctx = canvas.getContext('2d');
+            const gridSize = 18;
+            const tileCount = canvas.width / gridSize;
+
+            let snake = [{ x: 10, y: 10 }, { x: 9, y: 10 }, { x: 8, y: 10 }];
+            let dx = 1, dy = 0;
+            let food = { x: 15, y: 10 };
+            let score = 0;
+
+            window.setSnakeDir = function(nx, ny) {
+                if (nx === -dx && ny === -dy) return; // Prevent 180-degree reverse
+                dx = nx;
+                dy = ny;
+            };
+
+            document.onkeydown = function(e) {
+                if (e.key === 'ArrowUp') { e.preventDefault(); setSnakeDir(0, -1); }
+                if (e.key === 'ArrowDown') { e.preventDefault(); setSnakeDir(0, 1); }
+                if (e.key === 'ArrowLeft') { e.preventDefault(); setSnakeDir(-1, 0); }
+                if (e.key === 'ArrowRight') { e.preventDefault(); setSnakeDir(1, 0); }
+            };
+
+            function placeFood() {
+                food = {
+                    x: Math.floor(Math.random() * tileCount),
+                    y: Math.floor(Math.random() * tileCount)
+                };
+            }
+
+            activeGameLoop = setInterval(() => {
+                const head = { x: snake[0].x + dx, y: snake[0].y + dy };
+
+                // Wall wrap-around
+                if (head.x < 0) head.x = tileCount - 1;
+                if (head.x >= tileCount) head.x = 0;
+                if (head.y < 0) head.y = tileCount - 1;
+                if (head.y >= tileCount) head.y = 0;
+
+                // Self collision check
+                if (snake.some(part => part.x === head.x && part.y === head.y)) {
+                    stopActiveGames();
+                    document.getElementById('snakeFinalScore').textContent = score;
+                    document.getElementById('snakeGameOver').classList.remove('hidden');
+                    return;
+                }
+
+                snake.unshift(head);
+
+                if (head.x === food.x && head.y === food.y) {
+                    score += 10;
+                    document.getElementById('snakeScore').textContent = score;
+                    placeFood();
+                } else {
+                    snake.pop();
+                }
+
+                // Draw background
+                ctx.fillStyle = '#070913';
+                ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+                // Draw Food
+                ctx.fillStyle = '#ff007f';
+                ctx.beginPath();
+                ctx.arc(food.x * gridSize + gridSize / 2, food.y * gridSize + gridSize / 2, gridSize / 2.3, 0, Math.PI * 2);
+                ctx.fill();
+
+                // Draw Snake
+                snake.forEach((part, idx) => {
+                    ctx.fillStyle = idx === 0 ? '#00f2fe' : '#3b82f6';
+                    ctx.fillRect(part.x * gridSize + 1, part.y * gridSize + 1, gridSize - 2, gridSize - 2);
+                });
+            }, 115);
+        }
+
+        // --- MINI-GAME B: CYBER MEMORY MATCH ---
+        function initMemoryGame() {
+            const icons = ['🎮', '🚀', '👾', '⚡', '🔥', '💎', '🏆', '🎯'];
+            let cards = [...icons, ...icons].sort(() => Math.random() - 0.5);
+            let flipped = [];
+            let matchedCount = 0;
+            let moves = 0;
+
+            const html = `
+                <div class="space-y-4">
+                    <div class="flex items-center justify-between bg-slate-900 px-4 py-2.5 rounded-xl border border-slate-800">
+                        <span class="text-sm text-slate-300">Yurishlar: <strong id="memMoves" class="text-purple-400">0</strong></span>
+                        <span class="text-sm text-slate-300">Topildi: <strong id="memMatched" class="text-cyan-400">0 / 8</strong></span>
+                        <button onclick="initMemoryGame()" class="px-3 py-1 rounded-lg bg-slate-800 hover:bg-purple-500/20 text-purple-300 text-xs font-bold cursor-pointer">
+                            <i class="fa-solid fa-rotate-right"></i> Yangilash
+                        </button>
+                    </div>
+                    <div id="memoryBoard" class="grid grid-cols-4 gap-3 max-w-sm mx-auto">
+                        ${cards.map((emoji, index) => `
+                            <button onclick="flipMemCard(${index})" id="mem-card-${index}" data-emoji="${emoji}" class="h-16 sm:h-20 rounded-2xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-2xl sm:text-3xl flex items-center justify-center transition-all cursor-pointer select-none">
+                                <span class="text-cyan-400/50 text-lg"><i class="fa-solid fa-question"></i></span>
+                            </button>
+                        `).join('')}
+                    </div>
+                </div>
+            `;
+            openActionModal('MINI-O\'YIN', 'Kiber Xotira O\'yini', html);
+
+            window.flipMemCard = function(idx) {
+                const btn = document.getElementById(`mem-card-${idx}`);
+                if (!btn || btn.dataset.flipped === 'true' || flipped.length >= 2) return;
+
+                btn.dataset.flipped = 'true';
+                btn.innerHTML = btn.dataset.emoji;
+                btn.classList.add('bg-purple-600/30', 'border-purple-400');
+                flipped.push({ idx, emoji: btn.dataset.emoji, el: btn });
+
+                if (flipped.length === 2) {
+                    moves++;
+                    document.getElementById('memMoves').textContent = moves;
+                    const [c1, c2] = flipped;
+                    if (c1.emoji === c2.emoji) {
+                        matchedCount++;
+                        document.getElementById('memMatched').textContent = `${matchedCount} / 8`;
+                        c1.el.classList.add('bg-emerald-500/20', 'border-emerald-400');
+                        c2.el.classList.add('bg-emerald-500/20', 'border-emerald-400');
+                        flipped = [];
+                        if (matchedCount === 8) {
+                            setTimeout(() => openToast(`Tabriklaymiz! Siz ${moves} ta yurishda g'olib bo'ldingiz!`), 300);
+                        }
+                    } else {
+                        setTimeout(() => {
+                            [c1, c2].forEach(c => {
+                                c.el.dataset.flipped = 'false';
+                                c.el.innerHTML = '<span class="text-cyan-400/50 text-lg"><i class="fa-solid fa-question"></i></span>';
+                                c.el.classList.remove('bg-purple-600/30', 'border-purple-400');
+                            });
+                            flipped = [];
+                        }, 650);
+                    }
+                }
+            };
+        }
+
+        // ==================== 5. ADD NEW CONTENT MODAL ====================
+        function openAddModal() {
+            const modal = document.getElementById('addModal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeAddModal() {
+            const modal = document.getElementById('addModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function submitNewContent(e) {
+            e.preventDefault();
+            const category = document.getElementById('newCategory').value;
+            const title = document.getElementById('newTitle').value.trim();
+            const meta = document.getElementById('newMeta').value.trim() || 'Yangi • SARDOR GAMES';
+            const rating = document.getElementById('newRating').value || '5.0';
+            const imageUrl = document.getElementById('newImageUrl').value.trim();
+            const desc = document.getElementById('newDesc').value.trim();
+
+            const defaultImages = {
+                games: 'https://images.unsplash.com/photo-1552820728-8b83bb6b773f?auto=format&fit=crop&w=800&q=80',
+                apps: 'https://images.unsplash.com/photo-1551650975-87deedd944c3?auto=format&fit=crop&w=800&q=80',
+                images: 'https://images.unsplash.com/photo-1579546929518-9e396f3cc809?auto=format&fit=crop&w=800&q=80',
+                videos: 'https://images.unsplash.com/photo-1492691527719-9d1e07e534b4?auto=format&fit=crop&w=800&q=80'
+            };
+
+            const badges = { games: 'YANGI O\'YIN', apps: 'YANGI ILOVA', images: '4K RASM', videos: 'YANGI VIDEO' };
+            const icons = { games: 'fa-gamepad', apps: 'fa-mobile-screen', images: 'fa-image', videos: 'fa-play' };
+
+            const newItem = {
+                id: 'custom_' + Date.now(),
+                category,
+                title,
+                meta,
+                rating,
+                playable: null,
+                badge: badges[category],
+                icon: icons[category],
+                image: imageUrl || defaultImages[category],
+                desc
+            };
+
+            portalItems.unshift(newItem);
+            document.getElementById('addContentForm').reset();
+            closeAddModal();
+            filterCategory(category);
+            openToast(`"${title}" SARDOR GAMES portaliga qo'shildi!`);
+        }
+
+        // ==================== TOAST NOTIFICATION ====================
+        let toastTimeout = null;
+        function openToast(msg) {
+            const box = document.getElementById('toastBox');
+            document.getElementById('toastMessage').textContent = msg;
+            box.classList.remove('translate-y-24', 'opacity-0');
+            if (toastTimeout) clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                box.classList.add('translate-y-24', 'opacity-0');
+            }, 3200);
+        }
+
+        // Initialize Portal on Page Load
+        window.onload = function() {
+            renderGrid();
+        };
+    </script>
+</body>
+</html>
